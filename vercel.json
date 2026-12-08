@@ -1,0 +1,6 @@
+{
+  "redirects": [
+    { "source": "/case-cavere.html", "destination": "/cases.html", "permanent": true },
+    { "source": "/case-cavere", "destination": "/cases.html", "permanent": true }
+  ]
+}

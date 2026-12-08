@@ -713,7 +713,37 @@ section.dark .muted { color: #b8b6b1; }
   }
 }
 
-/* ---------- Case study page (CAVÉRE) ---------- */
+/* ---------- Case pages ---------- */
+
+/* A partner's own wordmark inside a heading. --cap = the line's cap height (system sans ≈ .71em):
+   height = cap × h and vertical-align = cap × d put the wordmark's caps on the text's baseline. */
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.wm-q {
+  display: inline-block;
+  width: auto;
+  height: calc(var(--cap, .71em) * var(--h));
+  vertical-align: calc(var(--cap, .71em) * var(--d));
+  fill: currentColor;
+  overflow: visible;
+  margin-right: .12em;   /* the wordmark is widely tracked; give the × after it the same air */
+}
+
+.formats-head { margin-top: 88px; }
+.card p.studio-sign { margin: 18px 0 0; font-size: 12px; color: var(--muted); opacity: .8; }
+@media (max-width: 900px) { .formats-head { margin-top: 56px; } }
+
+.case-out {
+  display: inline-block;
+  margin-top: 26px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border-bottom: 1px solid var(--ink);
+  padding-bottom: 3px;
+}
+.case-out::after { content: " ↗"; }
+.case-credit { margin: 40px 0 0; font-size: 13px; color: var(--muted); }
 
 .case-hero {
   position: relative;
@@ -767,10 +797,6 @@ section.dark .muted { color: #b8b6b1; }
   margin: 0;
   text-shadow: 0 1px 14px rgba(0,0,0,0.4);
 }
-
-section.concept-bar { padding: 22px 0; background: var(--paper-soft); border-bottom: 1px solid var(--line); }
-.concept-bar p { margin: 0; font-size: 14px; color: var(--muted); max-width: 90ch; }
-.concept-bar strong { color: var(--ink); }
 
 .case-facts {
   display: grid;
